@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a3536">
+<title>CreditRewardIQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal-900:#072a2b; --teal-800:#0a3536; --teal-700:#0f4a4b; --teal-600:#17605f;
+  --brass:#c9a24b; --brass-soft:#e6cf94; --cream:#f6f1e4; --ink:#0d2223; --muted:#9db8b6;
+  --card:#0f4a4b; --line:rgba(246,241,228,.14); --good:#7fd6a6; --bad:#f0a29a;
+  --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--teal-900);color:var(--cream);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;display:flex;justify-content:center}
+#app{width:100%;max-width:460px;min-height:100vh;padding:0 16px 96px;background:linear-gradient(180deg,var(--teal-800),var(--teal-900) 320px)}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0 12px}
+.brand{font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:.2px}
+.brand b{color:var(--brass)}
+.link{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;padding:6px}
+h1{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.15;margin:12px 0 6px}
+h2{font-family:var(--serif);font-weight:500;font-size:20px;margin:0 0 10px}
+p.sub{color:var(--muted);margin:0 0 18px;font-size:14px;line-height:1.5}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px;letter-spacing:.3px;text-transform:uppercase}
+input,select,textarea{width:100%;background:var(--teal-900);color:var(--cream);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:16px}
+textarea{resize:vertical;min-height:64px;font-size:14px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:600;font-size:16px;cursor:pointer;background:var(--brass);color:var(--ink);margin-top:14px}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--line)}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{background:var(--teal-700);border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:8px 12px;font-size:13px;cursor:pointer}
+.chip.offer{background:rgba(201,162,75,.18);border-color:var(--brass);color:var(--brass-soft);cursor:default}
+video{width:100%;border-radius:12px;background:#000;aspect-ratio:4/3;object-fit:cover}
+.big{font-family:var(--serif);font-weight:700;font-size:44px;color:var(--brass);line-height:1}
+.cardname{font-family:var(--serif);font-size:24px;font-weight:500;margin:4px 0 2px}
+.muted{color:var(--muted);font-size:13px}
+.bar{height:8px;border-radius:99px;background:var(--teal-900);overflow:hidden;margin:8px 0 4px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brass),var(--brass-soft))}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.num{font-family:var(--serif);font-weight:500}
+.good{color:var(--good)}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}
+.weeks{display:flex;gap:10px;align-items:flex-end;height:110px;margin-top:10px}
+.weeks div{flex:1;text-align:center;font-size:11px;color:var(--muted)}
+.weeks i{display:block;background:var(--brass);border-radius:6px 6px 0 0;min-height:3px;margin-bottom:6px}
+.cardpick{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.cardpick input{width:20px;height:20px;accent-color:var(--brass)}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:460px;display:flex;background:var(--teal-800);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:var(--muted);padding:14px 0;font:inherit;font-size:13px;cursor:pointer}
+nav button.on{color:var(--brass);font-weight:600}
+.hide{display:none!important}
+@media (prefers-reduced-motion:no-preference){.panel{animation:rise .25s ease-out}@keyframes rise{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header><div class="brand">Credit<b>Reward</b>IQ</div><button class="link hide" id="logout">Log out</button></header>
+  <main id="view"></main>
+</div>
+<nav class="hide" id="nav">
+  <button data-go="scan">Scan</button><button data-go="dash">Savings</button><button data-go="cards">Cards</button>
+</nav>
+
+<script>
+'use strict';
+/* ---------- tiny helpers (all DOM built with textContent: merchant names come from QR codes, i.e. untrusted) ---------- */
+const $ = s => document.querySelector(s);
+function el(tag, props, ...kids){
+  const n = document.createElement(tag);
+  for (const [k,v] of Object.entries(props||{})){
+    if (k==='class') n.className=v; else if (k.startsWith('on')) n.addEventListener(k.slice(2),v);
+    else if (v!==false && v!==null && v!==undefined) n.setAttribute(k,v===true?'':v);
+  }
+  for (const k of kids.flat()) if (k!==null && k!==undefined && k!==false) n.append(k.nodeType?k:document.createTextNode(k));
+  return n;
+}
+// view.append() would print the word "null" for empty slots; this skips null/false and flattens arrays
+function put(...kids){ for (const k of kids.flat(Infinity)) if (k!==null && k!==undefined && k!==false) view.append(k.nodeType?k:document.createTextNode(k)); }
+const inr = n => '₹' + Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const store = {
+  get(k){ try{return localStorage.getItem(k)}catch(_){return null} },
+  set(k,v){ try{localStorage.setItem(k,v)}catch(_){} },
+  del(k){ try{localStorage.removeItem(k)}catch(_){} },
+};
+let token = store.get('crq_token');
+let session = { wallet: [], pref: null, last: null };
+
+async function api(path, body){
+  const res = await fetch('/api'+path, {
+    method: body===undefined ? 'GET' : 'POST',
+    headers: { 'Content-Type':'application/json', ...(token?{Authorization:'Bearer '+token}:{}) },
+    body: body===undefined ? undefined : JSON.stringify(body),
+  });
+  const data = await res.json().catch(()=>({}));
+  if (res.status===401 && token){ logout(); throw new Error('Session expired — please log in again'); }
+  if (!res.ok){ const e=new Error(data.error||('Request failed ('+res.status+')')); e.status=res.status; e.data=data; throw e; }
+  return data;
+}
+function logout(){ token=null; store.del('crq_token'); stopCamera(); session={wallet:[],pref:null,last:null}; show('auth'); }
+$('#logout').onclick = logout;
+
+/* ---------- router ---------- */
+const view = $('#view');
+function setChrome(name){
+  const authed = !!token && name!=='auth';
+  $('#nav').classList.toggle('hide', !authed);
+  $('#logout').classList.toggle('hide', !token);
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on', b.dataset.go===name || (name==='result'&&b.dataset.go==='scan') || (name==='done'&&b.dataset.go==='scan')));
+}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.go));
+async function show(name, arg){
+  stopCamera();
+  setChrome(name);
+  view.replaceChildren();
+  const screens = { auth, scan, result, done, dash, cards };
+  try { await screens[name](arg); } catch(e){ put(el('p',{class:'err'},e.message)); }
+  window.scrollTo(0,0);
+}
+
+/* ---------- auth ---------- */
+function auth(){
+  let mode = 'login';
+  const err = el('div',{class:'err'});
+  const name = el('input',{id:'name',autocomplete:'name'});
+  const email = el('input',{id:'email',type:'email',autocomplete:'email'});
+  const pw = el('input',{id:'pw',type:'password',autocomplete:'current-password',minlength:'8'});
+  const nameWrap = el('div',{class:'hide'}, el('label',{for:'name'},'Name'), name);
+  const go = el('button',{class:'btn',type:'submit'},'Log in');
+  const swap = el('button',{class:'link',type:'button'},'New here? Start your 30-day free trial');
+  swap.onclick = ()=>{ mode = mode==='login'?'signup':'login';
+    nameWrap.classList.toggle('hide', mode==='login'); go.textContent = mode==='login'?'Log in':'Start free trial';
+    swap.textContent = mode==='login'?'New here? Start your 30-day free trial':'Have an account? Log in'; err.textContent=''; };
+  const form = el('form',{class:'panel',onsubmit:async ev=>{
+    ev.preventDefault(); err.textContent=''; go.disabled=true;
+    try{
+      const d = await api('/auth/'+mode, mode==='signup'?{name:name.value,email:email.value,password:pw.value}:{email:email.value,password:pw.value});
+      token = d.token; store.set('crq_token',token); await boot();
+    }catch(e){ err.textContent=e.message; } finally{ go.disabled=false; }
+  }}, nameWrap, el('label',{for:'email'},'Email'), email, el('label',{for:'pw'},'Password (8+ characters)'), pw, go, err, swap);
+  put(el('h1',{},'Pay with the right card. Every time.'),
+    el('p',{class:'sub'},'Scan a merchant QR, get the card that earns you the most — with the real ₹ figure.'), form);
+}
+
+/* ---------- boot: load wallet + prefs, route ---------- */
+async function boot(){
+  const [w,p] = await Promise.all([api('/cards/wallet'), api('/preferences')]);
+  session.wallet = w.wallet; session.pref = p.preference;
+  show(session.wallet.length && session.pref ? 'scan' : 'cards');
+}
+
+/* ---------- scan ---------- */
+const DEMOS = [
+  ['Amazon ₹5,000','upi://pay?pa=amazon@apl&pn=Amazon%20Pay&mc=5311&am=5000'],
+  ['Swiggy ₹800','upi://pay?pa=swiggy@icici&pn=Swiggy&mc=5814&am=800'],
+  ['MakeMyTrip ₹12,000','upi://pay?pa=makemytrip@ybl&pn=MakeMyTrip&mc=4722&am=12000'],
+  ['Local pump ₹2,000','upi://pay?pa=pump@ybl&pn=City%20Fuels&mc=5541&am=2000'],
+  ['Shop, no amount','upi://pay?pa=shop@okicici&pn=Corner%20Store&mc=5411'],
+];
+let stream=null, rafId=0;
+function stopCamera(){ cancelAnimationFrame(rafId); if(stream){stream.getTracks().forEach(t=>t.stop()); stream=null;} }
+function loadJsQR(){
+  if (window.jsQR) return Promise.resolve();
+  return new Promise((ok,no)=>{ const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js'; s.onload=ok; s.onerror=()=>no(new Error('Could not load the QR reader — paste the code instead')); document.head.append(s); });
+}
+function scan(){
+  if (!session.wallet.length) return show('cards');
+  const err = el('div',{class:'err'});
+  const qr = el('textarea',{id:'qr',placeholder:'upi://pay?pa=…'});
+  const amt = el('input',{id:'amt',type:'number',inputmode:'decimal',min:'1',step:'any',placeholder:'e.g. 5000'});
+  const vid = el('video',{playsinline:true,muted:true,class:'hide'});
+  const camBtn = el('button',{class:'btn ghost',type:'button'},'Scan with camera');
+  const find = el('button',{class:'btn',type:'button'},'Find best card');
+
+  function fromQr(text){
+    qr.value = text;
+    try{ const a = new URL(text).searchParams.get('am'); if (a) amt.value = a; }catch(_){}
+  }
+  camBtn.onclick = async ()=>{
+    err.textContent='';
+    try{
+      if(!navigator.mediaDevices?.getUserMedia) throw new Error('Camera needs https or localhost — paste the code instead');
+      await loadJsQR();
+      stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+      vid.srcObject = stream; vid.classList.remove('hide'); await vid.play();
+      const cv = document.createElement('canvas'), cx = cv.getContext('2d',{willReadFrequently:true});
+      const tick = ()=>{
+        if (vid.videoWidth){ cv.width=vid.videoWidth; cv.height=vid.videoHeight; cx.drawImage(vid,0,0);
+          const hit = window.jsQR(cx.getImageData(0,0,cv.width,cv.height).data, cv.width, cv.height);
+          if (hit && hit.data){ stopCamera(); vid.classList.add('hide'); fromQr(hit.data); if (amt.value) find.click(); else amt.focus(); return; } }
+        rafId = requestAnimationFrame(tick);
+      };
+      tick();
+    }catch(e){ stopCamera(); err.textContent = e.name==='NotAllowedError' ? 'Camera permission denied — paste the code instead' : e.message; }
+  };
+  find.onclick = async ()=>{
+    err.textContent=''; const text = qr.value.trim(); const amount = Number(amt.value);
+    if (!text) return err.textContent='Scan or paste a merchant QR first';
+    if (!(amount>0)) return err.textContent='Enter the amount you are about to pay';
+    find.disabled=true; find.textContent='Checking your cards…';
+    try{ const r = await api('/recommend',{qr:text,amount}); session.last = r; show('result'); }
+    catch(e){ err.textContent = e.status===402 ? 'Your free trial has ended — subscribe to keep getting recommendations.' : e.message; find.disabled=false; find.textContent='Find best card'; }
+  };
+  put(el('h1',{},'Where are you paying?'),
+    el('p',{class:'sub'},'Scan the merchant’s QR. We’ll pick the best card from your wallet.'),
+    el('div',{class:'panel'}, vid, camBtn,
+      el('label',{for:'qr'},'…or paste the QR text'), qr,
+      el('div',{class:'chips'}, el('span',{class:'muted',style:'align-self:center'},'Try:'), DEMOS.map(([l,u])=>el('button',{class:'chip',type:'button',onclick:()=>fromQr(u)},l))),
+      el('label',{for:'amt'},'Amount (₹)'), amt, find, err));
+}
+
+/* ---------- result ---------- */
+function result(){
+  const r = session.last; if(!r) return show('scan');
+  if (!r.best) return put(el('p',{},'No cards in your wallet yet.'));
+  const b = r.best, g = r.goalImpact;
+  const chosen = { id: b.card.id };
+  const err = el('div',{class:'err'});
+  const sel = el('select',{id:'other','aria-label':'Card actually used'}, r.recommendations.map(x=>el('option',{value:x.card.id},x.card.name+' — '+inr(x.rawBenefit))));
+  const pay = el('button',{class:'btn',type:'button'},'I paid with '+b.card.name);
+  pay.onclick = ()=>confirmUse(b.card.id, pay, err);
+  const alt = el('button',{class:'btn ghost',type:'button'},'I used a different card');
+  const altBox = el('div',{class:'hide'}, sel, el('button',{class:'btn ghost',type:'button',onclick:e=>confirmUse(Number(sel.value),e.target,err)},'Confirm this card'));
+  alt.onclick = ()=>{ altBox.classList.toggle('hide'); };
+  const zero = b.expectedBenefit===0;
+
+  put(
+    el('p',{class:'muted'}, r.merchant+' · '+r.category.replace(/_/g,' ')+' · '+inr(r.amount)),
+    el('div',{class:'panel'},
+      el('div',{class:'muted'}, zero ? 'None of your cards earns a reward here' : 'Use this card'),
+      el('div',{class:'cardname'}, b.card.name), el('div',{class:'muted'}, b.card.bank+' · '+b.card.network+' · '+b.card.reward_type),
+      el('div',{style:'margin:16px 0 4px'}, el('div',{class:'muted'},'Expected benefit'), el('div',{class:'big'}, inr(b.expectedBenefit))),
+      b.offerTitle ? el('div',{class:'chips'}, el('span',{class:'chip offer'},'Offer applied: '+b.offerTitle)) : null),
+    g ? el('div',{class:'panel'}, el('h2',{},'Helps your '+g.goalType+' goal'+(g.label?' · '+g.label:'')),
+        el('div',{}, '+', el('span',{class:'num good'},inr(g.adds)), g.target ? ' → '+g.percentAfter+'% of '+inr(g.target) : ''),
+        g.target ? el('div',{class:'bar'},el('i',{style:'width:'+g.percentAfter+'%'})) : null,
+        g.target ? el('div',{class:'muted'}, inr(g.remainingAfter)+' to go after this') : null) : null,
+    r.betterCardNotHeld ? el('div',{class:'panel'}, el('h2',{},'A card you don’t hold'),
+        el('div',{}, r.betterCardNotHeld.card.name+' would earn ', el('span',{class:'num good'},inr(r.betterCardNotHeld.extraBenefit)), ' more on this purchase.')) : null,
+    el('div',{class:'panel'}, el('h2',{},'All your cards'),
+        r.recommendations.map(x=>el('div',{class:'row'}, el('div',{}, x.card.name, x.offerTitle?el('div',{class:'muted'},x.offerTitle):null), el('div',{class:'num'},inr(x.rawBenefit))))),
+    pay, alt, altBox, err,
+    el('p',{class:'note'},'We only recommend — we never make payments. Pay in your UPI or bank app, then confirm here so your savings and goal progress stay accurate.'));
+}
+async function confirmUse(cardId, btn, err){
+  err.textContent=''; btn.disabled=true;
+  try{
+    const r = session.last;
+    const d = await api('/transactions',{merchantRaw:r.merchant,amount:r.amount,cardId});
+    show('done',d);
+  }catch(e){ err.textContent=e.message; btn.disabled=false; }
+}
+
+/* ---------- done ---------- */
+function done(d){
+  const t = d.transaction, g = d.goalProgress;
+  put(el('h1',{},'Logged.'),
+    el('div',{class:'panel'},
+      el('div',{class:'muted'},'Reward earned'), el('div',{class:'big'},inr(t.rawBenefit)),
+      el('p',{class:'muted'}, t.savings>0 ? ['That’s ',el('span',{class:'good'},inr(t.savings)),' more than your most-used other card.'] : 'Savings are measured against your most-used other card — keep logging to see the gap.'),
+      g && g.target_value ? [el('div',{class:'bar'},el('i',{style:'width:'+Math.min(100,Math.round(g.current_value/g.target_value*100))+'%'})),
+        el('div',{class:'muted'}, inr(g.current_value)+' of '+inr(g.target_value)+' toward your '+g.goal_type+' goal')] : null),
+    el('button',{class:'btn',type:'button',onclick:()=>show('scan')},'Scan another'),
+    el('button',{class:'btn ghost',type:'button',onclick:()=>show('dash')},'See my savings'));
+}
+
+/* ---------- dashboard ---------- */
+async function dash(){
+  put(el('p',{class:'muted'},'Loading…'));
+  const [d, t] = await Promise.all([api('/dashboard'), api('/transactions?limit=5')]);
+  view.replaceChildren();
+  const max = Math.max(1,...d.weeklySeries.map(w=>w.totalSavings));
+  put(el('h1',{},'Your savings'),
+    el('div',{class:'panel'}, el('div',{class:'muted'},'This month vs. your most-used card'), el('div',{class:'big'},inr(d.monthlySavings)),
+      el('div',{class:'muted',style:'margin-top:6px'}, d.transactionCount+' transaction'+(d.transactionCount===1?'':'s')+' · '+inr(d.weeklySpend)+' spent this week'),
+      el('div',{class:'weeks'}, d.weeklySeries.map(w=>el('div',{}, el('i',{style:'height:'+Math.round(w.totalSavings/max*90)+'px'}), w.weekStart.slice(5))))),
+    d.goalProgress.length ? el('div',{class:'panel'}, el('h2',{},'Goals'), d.goalProgress.map(g=>{
+      const pct = g.target_value ? Math.min(100,Math.round(g.current_value/g.target_value*100)) : 0;
+      return el('div',{}, el('div',{class:'row'},el('span',{},g.goal_type),el('span',{class:'num'},inr(g.current_value)+(g.target_value?' / '+inr(g.target_value):''))), g.target_value?el('div',{class:'bar'},el('i',{style:'width:'+pct+'%'})):null);
+    })) : null,
+    el('div',{class:'panel'}, el('h2',{},'Recent'), t.transactions.length ? t.transactions.map(x=>el('div',{class:'row'},
+      el('div',{}, x.merchant_raw, el('div',{class:'muted'}, x.card_name+' · '+inr(x.amount))), el('div',{class:'num good'},'+'+inr(x.raw_benefit)))) : el('p',{class:'muted'},'Nothing yet — scan your first QR.')));
+}
+
+/* ---------- cards / preferences ---------- */
+async function cards(){
+  const [cat, w, p] = await Promise.all([api('/cards'), api('/cards/wallet'), api('/preferences')]);
+  session.wallet = w.wallet; session.pref = p.preference;
+  const have = new Set(w.wallet.map(c=>c.id)), pref = p.preference || {};
+  const picks = cat.cards.map(c=>({c, box:el('input',{type:'checkbox',id:'c'+c.id,checked:have.has(c.id)})}));
+  const earn = el('select',{id:'earn'}, ['cashback','points','miles'].map(v=>el('option',{value:v,selected:pref.earning_preference===v},v)));
+  const goal = el('select',{id:'goal'}, [['none','No specific goal'],['cashback','Cashback'],['travel','Travel']].map(([v,l])=>el('option',{value:v,selected:pref.goal_type===v},l)));
+  const label = el('input',{id:'label',placeholder:'e.g. Goa trip',value:pref.target_label||''});
+  const target = el('input',{id:'target',type:'number',inputmode:'decimal',min:'0',placeholder:'₹ of rewards to earn',value:pref.target_value||''});
+  const err = el('div',{class:'err'});
+  const save = el('button',{class:'btn',type:'button'},'Save');
+  save.onclick = async ()=>{
+    err.textContent=''; save.disabled=true;
+    try{
+      await api('/preferences',{earningPreference:earn.value,goalType:goal.value,targetLabel:label.value||undefined,targetValue:Number(target.value)||undefined});
+      for (const {c,box} of picks){
+        if (box.checked && !have.has(c.id)) { try{ await api('/cards/wallet',{cardId:c.id}); }catch(e){ if(e.status!==409) throw e; } }
+        if (!box.checked && have.has(c.id)) { await fetch('/api/cards/wallet/'+c.id,{method:'DELETE',headers:{Authorization:'Bearer '+token}}); }
+      }
+      await boot();
+    }catch(e){ err.textContent=e.message; save.disabled=false; }
+  };
+  put(el('h1',{},'Your wallet'), el('p',{class:'sub'},'Pick the cards you hold and what you’re earning towards.'),
+    el('div',{class:'panel'}, el('h2',{},'Cards'), picks.map(({c,box})=>el('label',{class:'cardpick',for:'c'+c.id,style:'text-transform:none;font-size:15px;color:var(--cream);margin:0'}, box, el('span',{}, c.name, el('div',{class:'muted'},c.bank+' · '+c.reward_type))))),
+    el('div',{class:'panel'}, el('h2',{},'Goal'), el('label',{for:'earn'},'I prefer to earn'), earn, el('label',{for:'goal'},'Working towards'), goal, el('label',{for:'label'},'Goal name'), label, el('label',{for:'target'},'Target'), target),
+    save, err);
+}
+
+/* ---------- start ---------- */
+if (token) boot().catch(()=>show('auth')); else show('auth');
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+apiVersion: asset.sap/v1
+kind: Asset
+type: service
+
+metadata:
+  name: creditrewardiq-backend
+  description: Node.js + Express REST API for credit-card reward recommendation in the Indian market. Provides a weighted scoring engine, merchant detection, Razorpay subscription lifecycle, admin card ingestion, and per-user new-card suggestions.
+  version: 1.0.0
+
+sourceRoot: "."
+
+container:
+  buildPath: "."
+  port: 3000
+
+provides:
+  apis:
+    - name: creditrewardiq-api
+      kind: rest
+      ordId: customer.build:apiResource:creditrewardiq-fc205.creditrewardiq-backend:v1
+
+env:
+  PORT: "3000"
+  DB_PATH: "./data/creditrewardiq.db"
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "256Mi"
+  limits:
+    cpu: "500m"
+    memory: "512Mi"
